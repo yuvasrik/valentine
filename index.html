@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine Surprise ❤️</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: linear-gradient(to bottom, pink, hotpink);
+      height: 100vh;
+      overflow: hidden;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 32px;
+      color: darkred;
+      margin-top: 40px;
+    }
+
+    h2 {
+      font-size: 20px;
+    }
+
+    input {
+      width: 80%;
+      max-width: 300px;
+      padding: 12px;
+      font-size: 18px;
+      border-radius: 8px;
+      border: none;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    button {
+      width: 70%;
+      max-width: 250px;
+      padding: 15px;
+      font-size: 18px;
+      margin: 10px auto;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      display: block;
+    }
+
+    #yesBtn {
+      background: green;
+      color: white;
+    }
+
+    #noBtn {
+      background: red;
+      color: white;
+      position: absolute;
+      left: 30%;
+      top: 70%;
+      width: 150px;
+    }
+
+    #msg {
+      font-size: 20px;
+      margin-top: 20px;
+      color: darkred;
+      font-weight: bold;
+    }
+
+    /* Floating Hearts */
+    .heart {
+      position: absolute;
+      font-size: 25px;
+      animation: floatUp 2s linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-150px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>💖 Valentine Surprise 💖</h1>
+
+  <h2>Enter your name:</h2>
+  <input type="text" id="nameInput" placeholder="Your Name">
+
+  <br><br>
+
+  <button id="yesBtn" onclick="yesClicked()">Yes 💘</button>
+
+  <button id="noBtn" ontouchstart="moveNo()" onmouseover="moveNo()">
+    No 💔
+  </button>
+
+  <p id="msg"></p>
+
+  <script>
+    function moveNo() {
+      let noBtn = document.getElementById("noBtn");
+
+      let x = Math.random() * (window.innerWidth - 160);
+      let y = Math.random() * (window.innerHeight - 200);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      document.getElementById("msg").innerText =
+        "😜 NO button touch panna mudiyadhu!";
+    }
+
+    function yesClicked() {
+      let name = document.getElementById("nameInput").value;
+
+      if (name.trim() === "") {
+        alert("First name enter pannunga 😅");
+        return;
+      }
+
+      document.getElementById("msg").innerHTML =
+        "💖 Yay " + name + "! Happy Valentine's Day 💖";
+
+      heartExplosion();
+
+      setTimeout(() => {
+        alert("❤️ " + name + ", You are my Valentine forever 💍💖");
+      }, 1000);
+    }
+
+    function heartExplosion() {
+      for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = Math.random() * window.innerHeight + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 2000);
+      }
+    }
+  </script>
+
+</body>
+</html>
